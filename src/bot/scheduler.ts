@@ -72,7 +72,7 @@ async function renameCounter(counter: PanelCounter, name: string, client: Client
     }
   }
   if (!(channel instanceof VoiceChannel) && !(channel instanceof CategoryChannel)) {
-    await disableCounter(counter.id, 'channel is not a voice channel');
+    await disableCounter(counter.id, 'channel is not a voice channel or category');
     return false;
   }
   if (channel.name === name) {

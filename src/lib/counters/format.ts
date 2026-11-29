@@ -1,3 +1,4 @@
+
 /** Number rendering for counter values. */
 
 export type NumberFormat = 'compact' | 'full';
@@ -14,18 +15,39 @@ function intl(locale: string): Intl.NumberFormat {
   return formatter;
 }
 
-export function formatCount(value: number, format: NumberFormat, locale: string): string {
+const COMPACT_TIERS = [
+  { divisor: 1_000_000_000_000, suffix: 'T' },
+  { divisor: 1_000_000_000, suffix: 'B' },
+  { divisor: 1_000_000, suffix: 'M' },
+  { divisor: 1_000, suffix: 'K' },
+] as const;
+
+export function formatCount(
+  value: number,
+  format: NumberFormat,
+  locale: string,
+): string {
   const digits = String(value).length;
-  if (format === 'compact' && digits > 3 && digits < 10) {
+
+  if (format === 'compact' && digits > 3) {
     return compact(value, locale);
   }
+
   return intl(locale).format(value);
 }
 
-// Compact always shows 3 significant digits, Intl output keeps the locale decimal separator.
+// Round once, then select the largest tier that can represent the result.
 function compact(value: number, locale: string): string {
   const rounded = Number(value.toPrecision(3));
-  const millions = rounded >= 1_000_000;
-  const divided = millions ? rounded / 1_000_000 : rounded / 1_000;
-  return `${intl(locale).format(divided)}${millions ? 'M' : 'K'}`;
+
+  for (const tier of COMPACT_TIERS) {
+    const divided = rounded / tier.divisor;
+
+    if (divided >= 1 && divided < 1_000) {
+      return `${intl(locale).format(divided)}${tier.suffix}`;
+    }
+  }
+
+  // Values outside the supported compact tiers use full formatting.
+  return intl(locale).format(value);
 }

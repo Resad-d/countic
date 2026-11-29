@@ -91,6 +91,7 @@ export const en = {
   'setup.fetchFailed': 'Could not load stats from {platform} right now. Try again in a minute.',
   'setup.invalidSource': 'Could not find `{source}` on {platform}. Check the name or paste the channel link.',
   'setup.missingProvider': 'The {platform} source is not configured on this bot. Ask the bot host to set its credentials.',
+  'setup.replaceBusy': 'Another member is already confirming a replacement, try again in a moment.',
   'setup.replaceDesc': 'A {platform} panel already tracks `{current}`. Replace it with `{source}`?',
   'setup.replaceTitle': 'Replace panel?',
 } as const;
