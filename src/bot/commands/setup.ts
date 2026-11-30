@@ -233,16 +233,20 @@ export const setup: CommandDef = {
         await interaction.editReply(ctx.t('setup.alreadyTracked'));
         return;
       }
-      if (!stashPending(guildId, {
+
+      const entry = {
         userId: interaction.user.id,
         platform,
         sourceId: resolved.sourceId,
         sourceName: resolved.sourceName,
         carryOver: oldCounters,
-})) {
-  await interaction.editReply(ctx.t('setup.replaceBusy'));
-  return;
-}
+      };
+
+      if (!stashPending(guildId, entry)) {
+        await interaction.editReply(ctx.t('setup.replaceBusy'));
+        return;
+      }
+
       await interaction.editReply({
         embeds: [
           new EmbedBuilder()

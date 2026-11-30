@@ -1,4 +1,3 @@
-
 /** Number rendering for counter values. */
 
 export type NumberFormat = 'compact' | 'full';
@@ -22,11 +21,7 @@ const COMPACT_TIERS = [
   { divisor: 1_000, suffix: 'K' },
 ] as const;
 
-export function formatCount(
-  value: number,
-  format: NumberFormat,
-  locale: string,
-): string {
+export function formatCount(value: number, format: NumberFormat, locale: string): string {
   const digits = String(value).length;
 
   if (format === 'compact' && digits > 3) {
@@ -36,18 +31,16 @@ export function formatCount(
   return intl(locale).format(value);
 }
 
-// Round once, then select the largest tier that can represent the result.
+// Compact always shows 3 significant digits, Intl output keeps the locale decimal separator.
 function compact(value: number, locale: string): string {
   const rounded = Number(value.toPrecision(3));
 
   for (const tier of COMPACT_TIERS) {
     const divided = rounded / tier.divisor;
-
     if (divided >= 1 && divided < 1_000) {
       return `${intl(locale).format(divided)}${tier.suffix}`;
     }
   }
 
-  // Values outside the supported compact tiers use full formatting.
   return intl(locale).format(value);
 }
