@@ -41,7 +41,8 @@ type PreparedPanel = {
 // Replace confirmations expire after 30 seconds, one per guild, pruned lazily so the map stays bounded.
 const pending = new Map<string, PreparedPanel & { userId: string; expires: number }>();
 
-function stashPending(guildId: string, entry: PreparedPanel & { userId: string }): void {
+/** Returns false when another user already has an active confirmation for this guild. */
+function stashPending(guildId: string, entry: PreparedPanel & { userId: string }): boolean {
   const now = Date.now();
   if (pending.size > 200) {
     for (const [key, value] of pending) {
@@ -50,7 +51,12 @@ function stashPending(guildId: string, entry: PreparedPanel & { userId: string }
       }
     }
   }
+  const existing = pending.get(guildId);
+  if (existing && existing.userId !== entry.userId && existing.expires > now) {
+    return false;
+  }
   pending.set(guildId, { ...entry, expires: now + 30_000 });
+  return true;
 }
 
 export function resolveFailureMessage(
@@ -227,13 +233,20 @@ export const setup: CommandDef = {
         await interaction.editReply(ctx.t('setup.alreadyTracked'));
         return;
       }
-      stashPending(guildId, {
+
+      const entry = {
         userId: interaction.user.id,
         platform,
         sourceId: resolved.sourceId,
         sourceName: resolved.sourceName,
         carryOver: oldCounters,
-      });
+      };
+
+      if (!stashPending(guildId, entry)) {
+        await interaction.editReply(ctx.t('setup.replaceBusy'));
+        return;
+      }
+
       await interaction.editReply({
         embeds: [
           new EmbedBuilder()

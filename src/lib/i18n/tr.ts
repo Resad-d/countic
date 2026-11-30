@@ -89,6 +89,7 @@ export const tr: Catalog = {
   'setup.fetchFailed': '{platform} istatistikleri şu anda yüklenemedi. Bir dakika sonra tekrar dene.',
   'setup.invalidSource': '{platform} üzerinde `{source}` bulunamadı. Adı kontrol et veya kanal bağlantısını yapıştır.',
   'setup.missingProvider': 'Bu botta {platform} kaynağı yapılandırılmamış. Bot barındırıcısından kimlik bilgilerini girmesini iste.',
+  'setup.replaceBusy': 'Başka bir üye zaten bir panel değişikliğini onaylıyor. Lütfen biraz sonra tekrar dene.',
   'setup.replaceDesc': 'Bu sunucuda `{current}` kaynağını takip eden bir {platform} paneli zaten var. `{source}` ile değiştirilsin mi?',
   'setup.replaceTitle': 'Panel değiştirilsin mi?',
 };
