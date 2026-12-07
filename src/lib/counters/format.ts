@@ -23,24 +23,20 @@ const COMPACT_TIERS = [
 
 export function formatCount(value: number, format: NumberFormat, locale: string): string {
   const digits = String(value).length;
-
   if (format === 'compact' && digits > 3) {
     return compact(value, locale);
   }
-
   return intl(locale).format(value);
 }
 
 // Compact always shows 3 significant digits, Intl output keeps the locale decimal separator.
 function compact(value: number, locale: string): string {
   const rounded = Number(value.toPrecision(3));
-
   for (const tier of COMPACT_TIERS) {
     const divided = rounded / tier.divisor;
     if (divided >= 1 && divided < 1_000) {
       return `${intl(locale).format(divided)}${tier.suffix}`;
     }
   }
-
   return intl(locale).format(value);
 }
