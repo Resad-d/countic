@@ -114,8 +114,8 @@ describe('classify kick', () => {
     expect(classify('kick', '@xqc')).toEqual({ kind: 'kick-slug', value: 'xqc' })
   })
 
-  it('rejects uppercase slugs', () => {
-    expect(classify('kick', 'XQC')).toBeNull()
+  it('lowercases slugs', () => {
+    expect(classify('kick', 'XQC')).toEqual({ kind: 'kick-slug', value: 'xqc' })
   })
 
   it('reads a slug from a url', () => {
