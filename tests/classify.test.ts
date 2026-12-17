@@ -122,6 +122,18 @@ describe('classify kick', () => {
     expect(classify('kick', 'https://kick.com/xqc')).toEqual({ kind: 'kick-slug', value: 'xqc' })
   })
 
+  it('reads a hyphenated slug', () => {
+    expect(classify('kick', 'demo-channel')).toEqual({ kind: 'kick-slug', value: 'demo-channel' })
+  })
+
+  it('reads a hyphenated slug from a url', () => {
+    expect(classify('kick', 'https://kick.com/demo-channel')).toEqual({ kind: 'kick-slug', value: 'demo-channel' })
+  })
+
+  it('lowercases a hyphenated slug', () => {
+    expect(classify('kick', 'Demo-Channel')).toEqual({ kind: 'kick-slug', value: 'demo-channel' })
+  })
+
   it('rejects a non channel path', () => {
     expect(classify('kick', 'https://kick.com/categories')).toBeNull()
   })

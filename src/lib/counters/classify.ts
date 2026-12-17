@@ -6,7 +6,7 @@ export type ClassifiedInput = { kind: SourceKind; value: string };
 
 const YT_CHANNEL_ID = /^UC[\w-]{22}$/;
 const TWITCH_LOGIN = /^\w{3,25}$/;
-const KICK_SLUG = /^\w{2,25}$/;
+const KICK_SLUG = /^[\w-]{2,25}$/;
 
 const YT_HOSTS = new Set(['youtube.com', 'www.youtube.com', 'm.youtube.com', 'music.youtube.com']);
 const TWITCH_HOSTS = new Set(['twitch.tv', 'www.twitch.tv']);
