@@ -313,6 +313,8 @@ function rejectedText(message: string): string {
       return 'That does not look like a valid channel.';
     case 'platform unavailable':
       return 'That platform is not available right now.';
+    case 'bot missing permissions':
+      return 'Countic needs the Manage Channels, Manage Roles and Connect permissions in this server.';
     default:
       return 'Something went wrong, try again.';
   }

@@ -19,7 +19,7 @@ import { config } from '../../lib/config.js';
 import { en, resolveLocale, tr, translator, type Translator } from '../../lib/i18n/index.js';
 import { childLogger } from '../../lib/logger.js';
 import {
-  canManageChannels,
+  canCreatePanelChannels,
   createPanelChannels,
   deleteChannelsBestEffort,
   teardownPanel,
@@ -97,7 +97,7 @@ async function buildPanel(
   prepared: PreparedPanel,
   extraNote?: string,
 ): Promise<void> {
-  if (!canManageChannels(guild)) {
+  if (!canCreatePanelChannels(guild)) {
     await interaction.editReply({ content: t('setup.botNoPerms'), components: [] });
     return;
   }

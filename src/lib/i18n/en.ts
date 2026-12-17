@@ -84,7 +84,7 @@ export const en = {
   'platform.youtube': 'YouTube',
   'setchannel.success': 'Source updated to `{source}`. New numbers land on the next update.',
   'setup.alreadyTracked': 'This panel is already tracking that channel.',
-  'setup.botNoPerms': 'I need the `Manage Channels` permission in this server to create channels.',
+  'setup.botNoPerms': 'I need the `Manage Channels`, `Manage Roles` and `Connect` permissions in this server to create channels.',
   'setup.counters': 'Counters',
   'setup.created': 'The {platform} panel for `{source}` was created. Counter values appear within a minute.',
   'setup.failed': 'Panel creation failed. Channels created on the way were removed.',

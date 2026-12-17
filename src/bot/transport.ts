@@ -1,7 +1,7 @@
 import http from 'node:http';
 import crypto from 'node:crypto';
 import type { IncomingMessage, ServerResponse } from 'node:http';
-import { PermissionFlagsBits, type Client, type Guild } from 'discord.js';
+import { DiscordAPIError, PermissionFlagsBits, RESTJSONErrorCodes, type Client, type Guild } from 'discord.js';
 import { z } from 'zod';
 import { createPanelChannels, deleteChannelsBestEffort, teardownPanel, type CreatedCounter } from './panels.js';
 import {
@@ -255,6 +255,9 @@ async function handleMutation(client: Client, body: unknown): Promise<{ status: 
   try {
     created = await createPanelChannels(guild, input.platform, input.sourceName);
   } catch (err) {
+    if (err instanceof DiscordAPIError && Number(err.code) === (RESTJSONErrorCodes.MissingPermissions as number)) {
+      return { status: 403, payload: { error: 'bot missing permissions' } };
+    }
     log.warn({ err, guildId: input.guildId }, 'discord rejected channel creation');
     return { status: 502, payload: { error: 'discord rejected channel creation' } };
   }

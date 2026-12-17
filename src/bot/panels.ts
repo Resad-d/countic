@@ -82,8 +82,15 @@ export async function deleteChannelsBestEffort(guild: Guild, counters: { type: s
   return failed;
 }
 
-export function canManageChannels(guild: Guild): boolean {
-  return guild.members.me?.permissions.has(PermissionFlagsBits.ManageChannels) ?? false;
+const PANEL_PERMISSIONS = [
+  PermissionFlagsBits.ViewChannel,
+  PermissionFlagsBits.ManageChannels,
+  PermissionFlagsBits.ManageRoles,
+  PermissionFlagsBits.Connect,
+] as const;
+
+export function canCreatePanelChannels(guild: Guild): boolean {
+  return guild.members.me?.permissions.has(PANEL_PERMISSIONS) ?? false;
 }
 
 /**

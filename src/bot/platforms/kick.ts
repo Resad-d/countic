@@ -9,7 +9,7 @@ const WIDGET_URL = 'https://kick-stuff.com/widgets/follower-count.php';
 
 type KickChannelsBody = {
   data?: Array<{
-    broadcaster_user_id?: string;
+    broadcaster_user_id?: string | number;
     slug?: string;
     name?: string;
     stream?: { is_live?: boolean; viewer_count?: number };
@@ -64,13 +64,15 @@ export function createKickProvider(clientId: string, clientSecret: string): Plat
       }
       const body = (await kickApi(`channels?${new URLSearchParams({ slug: value }).toString()}`)) as KickChannelsBody;
       const channel = body.data?.[0];
-      if (!channel?.broadcaster_user_id) {
+      const raw = channel?.broadcaster_user_id;
+      if (!channel || !raw) {
         return { failure: 'not-found', message: `kick channel not found for ${value}` };
       }
+      const broadcasterId = String(raw);
       // The users endpoint carries the display-cased name, the slug is all lowercase.
-      const usersBody = (await kickApi(`users?${new URLSearchParams({ id: channel.broadcaster_user_id }).toString()}`)) as KickUsersBody;
+      const usersBody = (await kickApi(`users?${new URLSearchParams({ id: broadcasterId }).toString()}`)) as KickUsersBody;
       const user = usersBody.data?.[0];
-      return { sourceId: channel.broadcaster_user_id, sourceName: user?.name ?? user?.username ?? channel.slug ?? value };
+      return { sourceId: broadcasterId, sourceName: user?.name ?? user?.username ?? channel.slug ?? value };
     },
 
     // Kick API takes a single id per call, comma-separated lists return 400.

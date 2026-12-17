@@ -115,7 +115,7 @@ app.get('/robots.txt', (_req, res) => {
   res.type('text/plain').render('robots');
 });
 
-const INVITE_PERMISSIONS = '1040'; // Manage Channels + View Channels
+const INVITE_PERMISSIONS = '269485072'; // Connect + ManageChannels + ManageRoles + View Channels
 app.get('/add', (req, res) => {
   if (!config.DISCORD_CLIENT_ID) {
     res.status(503).json({ error: 'client id not configured' });

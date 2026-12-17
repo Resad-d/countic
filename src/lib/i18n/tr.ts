@@ -82,7 +82,7 @@ export const tr: Catalog = {
   'platform.youtube': 'YouTube',
   'setchannel.success': 'Kaynak `{source}` olarak güncellendi. Yeni sayılar bir sonraki güncellemede gelir.',
   'setup.alreadyTracked': 'Bu panel zaten o kanalı takip ediyor.',
-  'setup.botNoPerms': 'Kanal oluşturmak için bu sunucuda `Kanalları Yönet` iznine ihtiyacım var.',
+  'setup.botNoPerms': 'Kanal oluşturmak için bu sunucuda `Kanalları Yönet`, `Rolleri Yönet` ve `Bağlan` izinlerine ihtiyacım var.',
   'setup.counters': 'Sayaçlar',
   'setup.created': '{platform} paneli `{source}` için oluşturuldu. Sayaç değerleri bir dakika içinde görünür.',
   'setup.failed': 'Panel oluşturulamadı. Oluşturulan kanallar kaldırıldı.',
