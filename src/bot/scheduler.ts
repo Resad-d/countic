@@ -61,10 +61,11 @@ async function renameCounter(counter: PanelCounter, name: string, client: Client
     try {
       channel = await client.channels.fetch(counter.channelId);
     } catch (err) {
-      // An outage must not look like a deleted channel, only a definitive unknown channel does.
-      if (!(err instanceof DiscordAPIError && Number(err.code) === (RESTJSONErrorCodes.UnknownChannel as number))) {
-        throw err;
+      if (err instanceof DiscordAPIError && PERMANENT_CODES.has(Number(err.code))) {
+        await disableCounter(counter.id, err.message);
+        return false;
       }
+      throw err;
     }
     if (!channel) {
       await disableCounter(counter.id, 'channel not found');
